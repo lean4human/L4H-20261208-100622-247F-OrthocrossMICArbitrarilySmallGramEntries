@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100622-247F-OrthocrossMICArbitrarilySmallGramEntries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every $\\varepsilon>0$ and every nonnegative integer $D$, is there a dimension $d>D$, an ordered orthonormal basis of $\\mathbb{C}^d$ and two orthocross MIC indices $\\alpha,\\beta$ satisfying the following inequality?\n\n$$\n\\lvert G_{\\alpha\\beta}\\rvert<\\varepsilon.\n$$",
+          "title": "DeBrota, Fuchs and Stacey’s Conjecture 2 (first clause) on arbitrarily small orthocross MIC Gram entries",
+          "value": "This asks whether two effects of the orthocross construction can have an arbitrarily small Hilbert–Schmidt overlap in arbitrarily large dimensions."
+        },
+        "zh": {
+          "statement": "对每个 $\\varepsilon>0$ 和每个非负整数 $D$，是否存在维数 $d>D$、$\\mathbb{C}^d$ 的一组有序正交归一基以及该 orthocross MIC 的两个指标 $\\alpha,\\beta$，使下列不等式成立？\n\n$$\n\\lvert G_{\\alpha\\beta}\\rvert<\\varepsilon.\n$$",
+          "title": "DeBrota、Fuchs 与 Stacey 猜想 2 前半句：orthocross 最小信息完备测量的 Gram 条目能任意小",
+          "value": "此题问在任意大的维数中，orthocross 构造所得测量效应的 Hilbert–Schmidt 交叠能否任意小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John B. DeBrota",
+          "Christopher A. Fuchs",
+          "Blake C. Stacey"
+        ],
+        "locator": "arXiv:1812.08762v5, §3.2, p. 9, Conjecture 2, first clause.",
+        "path": "README.md",
+        "prior_credit": "DeBrota, Fuchs and Stacey state the small-entry assertion in Conjecture 2. Their Theorem 5 gives a dimension-dependent upper bound on the sole nonzero eigenvalue of each rank-one effect. The bound is O(1/d), and the Hilbert–Schmidt Cauchy–Schwarz inequality then gives O(1/d²) for all Gram entries. TrureTuring contributors formally establish the uniform bound 256/d² and the uniform limit in OrthocrossNonorthogonality at the cited revision.",
+        "revision": "490e95743db3269df8fcc33f1d125157fe1cdc7f",
+        "sha256": "36855f8ec7a9b3246252ab7d7a32336992503d414690b0d0bde0b19d361257cf"
+      },
+      "state": "preparing",
+      "target_digest": "c931c943d8b87e7a36246a1ce0969dfbe0f92f8a136b46eb21bd759bedcb1f44"
+    }
+  }
 }
