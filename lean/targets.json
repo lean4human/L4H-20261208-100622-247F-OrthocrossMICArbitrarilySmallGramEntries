@@ -24,6 +24,30 @@
           "value": "此题问在任意大的维数中，orthocross 构造所得测量效应的 Hilbert–Schmidt 交叠能否任意小。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict cutoff excludes d = 0. The proof chooses d ≥ 2 and two different basis indices.",
+        "correspondence": {
+          "conclusion": "For each ε > 0 and each natural cutoff D, some d > D has an orthocross Gram entry of modulus below ε.",
+          "correspondence": "The unitary columns implement the ordered basis. The finite sum, inverse square root and trace reproduce the paper. The two cutoffs express smallness with unbounded dimension.",
+          "definitions": "Equation (2) defines the trace Gram entry. Equations (30)–(35) give the projector families, frame and normalized effects.",
+          "hypotheses": "The construction uses positive integer dimension, any ordered orthonormal basis of ℂ^d and the cross phases 1 and i.",
+          "reviewer": "site-review-GYUbJjnIWMNKc_sdx_-f3efb19c4Uxd6ymp7WtlSS2U",
+          "scope": "The first clause of Conjecture 2. Pairwise nonorthogonality is the second clause and has its own registration. The stronger uniform decay assertion supplies the proof of the first clause.",
+          "source_statement": "DeBrota, Fuchs and Stacey, arXiv:1812.08762v5, §3.2, printed and PDF p. 9, Conjecture 2 first clause. The entries in G for orthocross MICs can become arbitrarily small with increasing d."
+        },
+        "dependencies": "Paper equations (2) and (30)–(35), Theorem 5, and D5.S3.Quantum.Measurement.OrthocrossNonorthogonality.result.2 at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Natural dimensions and cutoffs, positive real tolerances, unitary matrices over ℂ and the finite orthocross index set.",
+        "evidence": {
+          "audit_sha256": "6945126072911e87e1391a85228d02fc9c112bfe44415d05171cb9a8eeab3335",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6aa3c12c698d8f6309e01267509221091e1c7fd4aa0280865018291dd83a83b2"
+        },
+        "nonvacuity": "Every d ≥ 2 admits the identity basis and its first two basis projectors. Uniform decay supplies an admissible dimension for every tolerance and cutoff.",
+        "preparer": "site-publication-490e95743db3269df8fcc33f1d125157fe1cdc7f",
+        "reviewer": "site-review-GYUbJjnIWMNKc_sdx_-f3efb19c4Uxd6ymp7WtlSS2U",
+        "source_sha256": "36855f8ec7a9b3246252ab7d7a32336992503d414690b0d0bde0b19d361257cf",
+        "target_digest": "c931c943d8b87e7a36246a1ce0969dfbe0f92f8a136b46eb21bd759bedcb1f44"
+      },
       "source": {
         "authors": [
           "John B. DeBrota",
@@ -36,7 +60,7 @@
         "revision": "490e95743db3269df8fcc33f1d125157fe1cdc7f",
         "sha256": "36855f8ec7a9b3246252ab7d7a32336992503d414690b0d0bde0b19d361257cf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c931c943d8b87e7a36246a1ce0969dfbe0f92f8a136b46eb21bd759bedcb1f44"
     }
   }
