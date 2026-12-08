@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a positive integer and let $(u_j)_{j=1}^d$ be an ordered orthonormal basis of $\\mathbb{C}^d$. Use the $d^2$ rank-one projectors $\\Pi_\\alpha$ onto $u_j$, $(u_j+u_k)/\\sqrt{2}$ and $(u_j+i u_k)/\\sqrt{2}$, with $1\\le j<k\\le d$ for the two cross families.",
+      "id": "unitary-basis-and-projectors",
+      "lean_fragment": "abbrev OrthocrossSmall.Pair (d : ℕ) := {p : Fin d × Fin d // p.1 < p.2}\n\n/-- Basis indices, real cross indices and imaginary cross indices. -/\nabbrev OrthocrossSmall.Idx (d : ℕ) := Fin d ⊕ OrthocrossSmall.Pair d ⊕ OrthocrossSmall.Pair d\n\n/-- The unnormalized vectors in equations (31)–(33) of arXiv:1812.08762v5. -/\nnoncomputable def OrthocrossSmall.vec {d : ℕ} : OrthocrossSmall.Idx d → Fin d → ℂ\n  | .inl j => Pi.single j 1\n  | .inr (.inl p) => Pi.single p.1.1 1 + Pi.single p.1.2 1\n  | .inr (.inr p) => Pi.single p.1.1 1 + Pi.single p.1.2 Complex.I\n\n/-- The reciprocal of the squared norm of the unnormalized vector. -/\nnoncomputable def OrthocrossSmall.weight {d : ℕ} : OrthocrossSmall.Idx d → ℂ\n  | .inl _ => 1\n  | .inr _ => 1 / 2\n\n/-- The projector onto the corresponding vector in the basis of columns of `U`. -/\nnoncomputable def OrthocrossSmall.proj {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ)\n    (α : OrthocrossSmall.Idx d) : Matrix (Fin d) (Fin d) ℂ :=\n  OrthocrossSmall.weight α • vecMulVec (U *ᵥ OrthocrossSmall.vec α)\n    (star (U *ᵥ OrthocrossSmall.vec α))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Omega=\\sum_{\\gamma=1}^{d^2}\\Pi_\\gamma,\\qquad\nE_\\alpha=\\Omega^{-1/2}\\Pi_\\alpha\\Omega^{-1/2},\\qquad\nG_{\\alpha\\beta}=\\operatorname{tr}(E_\\alpha E_\\beta).",
+      "id": "normalization-and-gram",
+      "lean_fragment": "noncomputable def OrthocrossSmall.frame {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ α, OrthocrossSmall.proj U α\n\n/-- The normalized effect in equation (35). -/\nnoncomputable def OrthocrossSmall.effect {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ)\n    (α : OrthocrossSmall.Idx d) : Matrix (Fin d) (Fin d) ℂ :=\n  let inverseSqrt := CFC.sqrt ((OrthocrossSmall.frame U)⁻¹)\n  inverseSqrt * OrthocrossSmall.proj U α * inverseSqrt\n\n/-- The Gram entry in equation (2). -/\nnoncomputable def OrthocrossSmall.gram {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ)\n    (α β : OrthocrossSmall.Idx d) : ℂ :=\n  (OrthocrossSmall.effect U α * OrthocrossSmall.effect U β).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\varepsilon>0$ and every nonnegative integer $D$, is there a dimension $d>D$, an ordered orthonormal basis of $\\mathbb{C}^d$ and two orthocross MIC indices $\\alpha,\\beta$ satisfying the following inequality?\n\n$$\n\\lvert G_{\\alpha\\beta}\\rvert<\\varepsilon.\n$$",
+      "id": "arbitrarily-large-dimension-and-small-entry",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (ε : ℝ), 0 < ε → ∀ D : ℕ, ∃ d : ℕ, D < d ∧\n    ∃ (U : Matrix.unitaryGroup (Fin d) ℂ) (α β : OrthocrossSmall.Idx d),\n      ‖OrthocrossSmall.gram (U : Matrix (Fin d) (Fin d) ℂ) α β‖ < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-490e95743db3269df8fcc33f1d125157fe1cdc7f",
+  "reading": {
+    "en": {
+      "contribution": "The first clause asks for orthocross Gram entries of arbitrarily small modulus in arbitrarily large dimensions.",
+      "credit": "John B. DeBrota, Christopher A. Fuchs and Blake C. Stacey state the clause in arXiv:1812.08762v1 (2018). This registration uses v5 (2020), §3.2, p. 9. Theorem 5 there implies uniform decay by a rank-one estimate. The TrureTuring formalization gives a uniform bound of 256/d² at the cited commit.",
+      "motivation": "Conjecture 2 records numerically observed behavior of the overlaps of effects in the orthocross construction.",
+      "statement": "For every $\\varepsilon>0$ and every nonnegative integer $D$, is there a dimension $d>D$, an ordered orthonormal basis of $\\mathbb{C}^d$ and two orthocross MIC indices $\\alpha,\\beta$ satisfying the following inequality?\n\n$$\n\\lvert G_{\\alpha\\beta}\\rvert<\\varepsilon.\n$$",
+      "title": "DeBrota, Fuchs and Stacey’s Conjecture 2 (first clause) on arbitrarily small orthocross MIC Gram entries"
+    },
+    "zh": {
+      "contribution": "前半句问维数任意大时，orthocross Gram 条目的模能否任意小。",
+      "credit": "John B. DeBrota、Christopher A. Fuchs 与 Blake C. Stacey 在 arXiv:1812.08762v1（2018 年）已提出该句。本题以 v5（2020 年）第 3.2 节第 9 页为准。定理 5 结合秩一效应估计可推出一致衰减。TrureTuring 在所引提交形式化了 256/d² 的一致上界。",
+      "motivation": "猜想 2 记录了对 orthocross 构造所得测量效应交叠的数值观察。",
+      "statement": "对每个 $\\varepsilon>0$ 和每个非负整数 $D$，是否存在维数 $d>D$、$\\mathbb{C}^d$ 的一组有序正交归一基以及该 orthocross MIC 的两个指标 $\\alpha,\\beta$，使下列不等式成立？\n\n$$\n\\lvert G_{\\alpha\\beta}\\rvert<\\varepsilon.\n$$",
+      "title": "DeBrota、Fuchs 与 Stacey 猜想 2 前半句：orthocross 最小信息完备测量的 Gram 条目能任意小"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100622-247F-OrthocrossMICArbitrarilySmallGramEntries",
+  "review_scope": {
+    "boundary_cases": "The strict cutoff excludes d = 0. The proof chooses d ≥ 2 and two different basis indices.",
+    "correspondence": {
+      "conclusion": "For each ε > 0 and each natural cutoff D, some d > D has an orthocross Gram entry of modulus below ε.",
+      "correspondence": "The unitary columns implement the ordered basis. The finite sum, inverse square root and trace reproduce the paper. The two cutoffs express smallness with unbounded dimension.",
+      "definitions": "Equation (2) defines the trace Gram entry. Equations (30)–(35) give the projector families, frame and normalized effects.",
+      "hypotheses": "The construction uses positive integer dimension, any ordered orthonormal basis of ℂ^d and the cross phases 1 and i.",
+      "reviewer": "site-review-GYUbJjnIWMNKc_sdx_-f3efb19c4Uxd6ymp7WtlSS2U",
+      "scope": "The first clause of Conjecture 2. Pairwise nonorthogonality is the second clause and has its own registration. The stronger uniform decay assertion supplies the proof of the first clause.",
+      "source_statement": "DeBrota, Fuchs and Stacey, arXiv:1812.08762v5, §3.2, printed and PDF p. 9, Conjecture 2 first clause. The entries in G for orthocross MICs can become arbitrarily small with increasing d."
+    },
+    "dependencies": "Paper equations (2) and (30)–(35), Theorem 5, and D5.S3.Quantum.Measurement.OrthocrossNonorthogonality.result.2 at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Natural dimensions and cutoffs, positive real tolerances, unitary matrices over ℂ and the finite orthocross index set.",
+    "nonvacuity": "Every d ≥ 2 admits the identity basis and its first two basis projectors. Uniform decay supplies an admissible dimension for every tolerance and cutoff.",
+    "preparer": "site-publication-490e95743db3269df8fcc33f1d125157fe1cdc7f",
+    "reviewer": "site-review-GYUbJjnIWMNKc_sdx_-f3efb19c4Uxd6ymp7WtlSS2U",
+    "source_sha256": "36855f8ec7a9b3246252ab7d7a32336992503d414690b0d0bde0b19d361257cf",
+    "target_digest": "c931c943d8b87e7a36246a1ce0969dfbe0f92f8a136b46eb21bd759bedcb1f44"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John B. DeBrota",
+      "Christopher A. Fuchs",
+      "Blake C. Stacey"
+    ],
+    "locator": "arXiv:1812.08762v5, §3.2, p. 9, Conjecture 2, first clause.",
+    "path": "README.md",
+    "prior_credit": "DeBrota, Fuchs and Stacey state the small-entry assertion in Conjecture 2. Their Theorem 5 gives a dimension-dependent upper bound on the sole nonzero eigenvalue of each rank-one effect. The bound is O(1/d), and the Hilbert–Schmidt Cauchy–Schwarz inequality then gives O(1/d²) for all Gram entries. TrureTuring contributors formally establish the uniform bound 256/d² and the uniform limit in OrthocrossNonorthogonality at the cited revision.",
+    "revision": "490e95743db3269df8fcc33f1d125157fe1cdc7f",
+    "sha256": "36855f8ec7a9b3246252ab7d7a32336992503d414690b0d0bde0b19d361257cf"
+  },
+  "source_digest": "36855f8ec7a9b3246252ab7d7a32336992503d414690b0d0bde0b19d361257cf",
+  "sources": {
+    "README.md": {
+      "sha256": "36855f8ec7a9b3246252ab7d7a32336992503d414690b0d0bde0b19d361257cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.Complex.Basic\n\nopen Matrix\nopen scoped MatrixOrder\n\n/-- The pairs of basis indices used for the two kinds of cross projectors. -/\nabbrev OrthocrossSmall.Pair (d : ℕ) := {p : Fin d × Fin d // p.1 < p.2}\n\n/-- Basis indices, real cross indices and imaginary cross indices. -/\nabbrev OrthocrossSmall.Idx (d : ℕ) := Fin d ⊕ OrthocrossSmall.Pair d ⊕ OrthocrossSmall.Pair d\n\n/-- The unnormalized vectors in equations (31)–(33) of arXiv:1812.08762v5. -/\nnoncomputable def OrthocrossSmall.vec {d : ℕ} : OrthocrossSmall.Idx d → Fin d → ℂ\n  | .inl j => Pi.single j 1\n  | .inr (.inl p) => Pi.single p.1.1 1 + Pi.single p.1.2 1\n  | .inr (.inr p) => Pi.single p.1.1 1 + Pi.single p.1.2 Complex.I\n\n/-- The reciprocal of the squared norm of the unnormalized vector. -/\nnoncomputable def OrthocrossSmall.weight {d : ℕ} : OrthocrossSmall.Idx d → ℂ\n  | .inl _ => 1\n  | .inr _ => 1 / 2\n\n/-- The projector onto the corresponding vector in the basis of columns of `U`. -/\nnoncomputable def OrthocrossSmall.proj {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ)\n    (α : OrthocrossSmall.Idx d) : Matrix (Fin d) (Fin d) ℂ :=\n  OrthocrossSmall.weight α • vecMulVec (U *ᵥ OrthocrossSmall.vec α)\n    (star (U *ᵥ OrthocrossSmall.vec α))\n\n/-- The frame operator Ω in equation (34). -/\nnoncomputable def OrthocrossSmall.frame {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ α, OrthocrossSmall.proj U α\n\n/-- The normalized effect in equation (35). -/\nnoncomputable def OrthocrossSmall.effect {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ)\n    (α : OrthocrossSmall.Idx d) : Matrix (Fin d) (Fin d) ℂ :=\n  let inverseSqrt := CFC.sqrt ((OrthocrossSmall.frame U)⁻¹)\n  inverseSqrt * OrthocrossSmall.proj U α * inverseSqrt\n\n/-- The Gram entry in equation (2). -/\nnoncomputable def OrthocrossSmall.gram {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ)\n    (α β : OrthocrossSmall.Idx d) : ℂ :=\n  (OrthocrossSmall.effect U α * OrthocrossSmall.effect U β).trace\n\n/-- Conjecture 2, first clause: there are arbitrarily small entries in arbitrarily large dimensions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ε : ℝ), 0 < ε → ∀ D : ℕ, ∃ d : ℕ, D < d ∧\n    ∃ (U : Matrix.unitaryGroup (Fin d) ℂ) (α β : OrthocrossSmall.Idx d),\n      ‖OrthocrossSmall.gram (U : Matrix (Fin d) (Fin d) ℂ) α β‖ < ε\n",
+    "state": "preparing",
+    "target_digest": "c931c943d8b87e7a36246a1ce0969dfbe0f92f8a136b46eb21bd759bedcb1f44"
+  },
+  "target_id": "proposition"
+}

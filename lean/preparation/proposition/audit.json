@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For d = 1 only the basis family remains. For d ≥ 2 the first two basis indices can be chosen distinctly.",
+      "clause": "unitary-basis-and-projectors",
+      "conclusion": "Multiplying the outer product of U times the coordinate vector and its conjugate by 1 or 1/2 gives precisely the corresponding normalized projector.",
+      "definitions": "Fin d is zero-based. The sum type lists one basis index per column and one index per increasing pair for each of the real and imaginary cross families. The columns of a square complex unitary form precisely an ordered orthonormal basis.",
+      "dependencies": "Matrix.unitaryGroup, matrix-vector multiplication and the conjugated outer product.",
+      "hypotheses": "The basis is orthonormal. The pair subtype enforces j < k, and the squared norms of the unnormalized cross vectors are 2.",
+      "nonvacuity": "The identity matrix supplies a unitary in every admissible dimension. The index count is d + 2 choose(d, 2) = d².",
+      "quantifiers": "The basis and two indices are chosen after the dimension. Within that dimension the same basis supplies every projector.",
+      "scope_and_credit": "The orthocross construction appears in equations (30)–(33) of §3.2. The paper attributes the construction to Caves, Fuchs and Schack.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both diagonal and off-diagonal Gram entries are defined. The same inverse square root occurs on the two sides of every projector.",
+      "clause": "normalization-and-gram",
+      "conclusion": "The effects are rank-one positive semidefinite and sum to I. The trace is a nonnegative real embedded in ℂ, so its complex norm is its absolute value.",
+      "definitions": "The frame is Ω, its positive inverse square root is CFC.sqrt (Ω⁻¹), and the Gram entry is the unnormalized trace of Eα Eβ.",
+      "dependencies": "Equation (2) in §1 and equations (34)–(35) in §3.2. Lean also checks equality with the upstream Gram entry by reflexivity.",
+      "hypotheses": "The basis-vector projectors sum to I and the cross projectors are positive semidefinite, so Ω is positive definite. The projectors span the Hermitian matrices through the basis diagonal and the two independent cross directions for each pair.",
+      "nonvacuity": "The identity basis yields Ω ≥ I in every positive dimension. The finite-dimensional inverse is defined on all chosen bases.",
+      "quantifiers": "The frame sums over the entire index set and the Gram entry uses two effects from that frame.",
+      "scope_and_credit": "The cited paper defines this Gram matrix and gives the orthocross normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "D = 0 is included. The statement permits α = β, and the proof supplies distinct indices even under the off-diagonal reading.",
+      "clause": "arbitrarily-large-dimension-and-small-entry",
+      "conclusion": "The Gram entry has modulus strictly less than ε. This formalizes the first clause's arbitrarily small entries as dimension grows.",
+      "definitions": "D is an arbitrary dimensional cutoff. The norm is the complex modulus of the Gram entry.",
+      "dependencies": "Theorem 5 and rank-one Hilbert–Schmidt Cauchy–Schwarz imply a uniform O(d⁻²) bound. The Lean adapter applies D5.S3.Quantum.Measurement.OrthocrossNonorthogonality.result.2 at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The strict comparison d > D implies d > 0. The Gram entry uses the orthocross construction on the unitary columns.",
+      "nonvacuity": "Given the upstream threshold d₀ for ε, take d = max(d₀, D + 1, 2), U = I and the basis indices 0 and 1.",
+      "quantifiers": "For each positive real ε and each D ≥ 0, choose a natural d > D, then a unitary U and two indices α, β.",
+      "scope_and_credit": "DeBrota, Fuchs and Stacey, arXiv:1812.08762v5, §3.2, printed and PDF p. 9, Conjecture 2 first clause. The same clause is already printed in arXiv:1812.08762v1, Conjecture 2 (20 December 2018).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6aa3c12c698d8f6309e01267509221091e1c7fd4aa0280865018291dd83a83b2",
+  "repository": "lean4human/L4H-20261208-100622-247F-OrthocrossMICArbitrarilySmallGramEntries",
+  "reviewer_operation": "site-review-GYUbJjnIWMNKc_sdx_-f3efb19c4Uxd6ymp7WtlSS2U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v5 statement, equations (2) and (30)–(35), both portal translations and the frozen Lean definitions agree. The excerpt asks for arbitrarily small entries with increasing dimension. The frozen target makes both cutoffs explicit. For each orthocross effect, Theorem 5 bounds the only nonzero eigenvalue by [d − (1 + cot(3π/(4d)))/2]⁻¹ in large dimension, which is O(d⁻¹) since cot(x) is asymptotic to 1/x. The Hilbert–Schmidt norm of a positive rank-one effect is that eigenvalue. Cauchy–Schwarz therefore bounds every entry by O(d⁻²) uniformly in both indices and the basis. The original conjecture label identifies the paper's presentation, and the written-result registration records this implication.",
+  "source_digest": "36855f8ec7a9b3246252ab7d7a32336992503d414690b0d0bde0b19d361257cf",
+  "target_id": "proposition"
+}
